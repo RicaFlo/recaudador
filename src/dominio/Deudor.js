@@ -4,6 +4,7 @@ export class Deudor {
   constructor({ 
     id,
     empresaId,
+    gestorId,
     identificacion,
     nombreCompleto,
     telefono,
@@ -63,6 +64,7 @@ export class Deudor {
   aObjetoPlano() {
     return {
       empresa_id: this.empresaId,
+      gestor_id: this.gestorId,
       identificacion: this.identificacion,
       nombre_completo: this.nombreCompleto,
       telefono: this.telefono,
