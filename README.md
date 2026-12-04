@@ -31,8 +31,4 @@ El proyecto está construido bajo los principios de la Arquitectura Hexagonal (P
 1. Clona el repositorio: `git clone https://github.com/RicaFlo/recaudador.git`
 2. Instala las dependencias: `npm install`
 3. Configura las variables de entorno.
-<<<<<<< HEAD
 4. Inicia el servidor de desarrollo: `npm run dev`
-=======
-4. Inicia el servidor de desarrollo: `npm run dev`
->>>>>>> 69e6dd34e0e01b60bc36b9ba7145dfbe28342c42
