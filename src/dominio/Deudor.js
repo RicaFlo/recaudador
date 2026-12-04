@@ -1,3 +1,5 @@
+const tasa_mora = 0.05; 
+
 export class Deudor {
   constructor({ 
     id,
@@ -25,16 +27,18 @@ export class Deudor {
     this.estado = estado;
   }
 
-  // Regla de negocio: Calcular si el deudor está en mora
   estaEnMora() {
     const hoy = new Date();
     return this.fechaVencimiento < hoy && this.saldoPendiente > 0;
   }
 
-  // Regla de negocio: Calcular la mora (ej. 2% sobre saldo)
-  calcularMora(tasa = 0.02) {
-    if (!this.estaEnMora()) return 0;
-    return this.saldoPendiente * tasa;
+  calcularMora(tasa = tasa_mora) {
+    const tieneDeudaVencida = this.estaEnMora();
+    
+    if (tieneDeudaVencida) {
+      return this.saldoPendiente * tasa;
+    }
+    return 0;
   }
 
   esValido() {
