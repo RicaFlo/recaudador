@@ -1,4 +1,4 @@
-const tasa_mora = 0.05; 
+const TASA_MORA = 0.02; 
 
 export class Deudor {
   constructor({ 
@@ -53,7 +53,7 @@ export class Deudor {
     return this.fechaVencimiento < hoy && this.saldoPendiente > 0;
   }
 
-  calcularMora(tasa = tasa_mora) {
+  calcularMora(tasa = TASA_MORA) {
     const tieneDeudaVencida = this.estaEnMora();
     
     if (tieneDeudaVencida) {
@@ -94,7 +94,6 @@ export class Deudor {
       saldo_pendiente: this.saldoPendiente,
       fecha_vencimiento: this.fechaVencimiento.toISOString().split('T')[0],
       estado: this.estado,
-      // Nuevos campos para Supabase
       juzgado: this.juzgado,
       expediente: this.expediente,
       juez: this.juez,
