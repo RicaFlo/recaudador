@@ -45,6 +45,18 @@ export function Layout() {
           >
             Deudores
           </Link>
+          <Link 
+            to="/gestores" 
+            style={{ 
+            color: location.pathname === '/gestores' ? 'var(--color-fondo-suave)' : 'var(--color-texto-claro)', 
+            textDecoration: 'none',
+            fontWeight: location.pathname === '/gestores' ? 'bold' : 'normal',
+            paddingBottom: '5px',
+            fontSize: '1.5rem'
+            }}
+        >
+            Gestores
+            </Link>
         </nav>
       </header>
 

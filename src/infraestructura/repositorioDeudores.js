@@ -38,4 +38,15 @@ export class RepositorioDeudores {
     if (error) throw new Error(error.message);
     return data[0];
   }
+
+    async crearMasivo(listaDeudores) {
+    const datos = listaDeudores.map(deudor => deudor.aObjetoPlano());
+    
+    const { error } = await supabase
+      .from('deudores')
+      .insert(datos);
+      
+    if (error) throw new Error(error.message);
+    return true;
+  }
 }

@@ -104,4 +104,28 @@ export class Deudor {
       accion_realizada: this.accionRealizada
     };
   }
+  
+/*Mapeo de columnas del Excel*/
+  static desdeCSV(fila, empresaId, gestorId) {
+    return new Deudor({
+      empresaId: empresaId,
+      gestorId: gestorId,
+      identificacion: fila['CODIGO'] || fila['identificacion'] || '',
+      nombreCompleto: fila['NOMBRE'] || fila['nombreCompleto'] || '',
+      numeroFactura: fila['Expediente'] || fila['numeroFactura'] || '',
+      montoOriginal: parseFloat(fila['Cuantia']) || 0,
+      saldoPendiente: parseFloat(fila['Cuantia']) || 0,
+      fechaVencimiento: fila['Presentada'] || new Date().toISOString(),
+      juzgado: fila['Juzgado'] || '',
+      expediente: fila['Expediente'] || '',
+      juez: fila['Juez'] || '',
+      exhortoNumero: fila['Exhorto Numero.'] || '',
+      cuantia: parseFloat(fila['Cuantia']) || 0,
+      fechaPresentacion: fila['Presentada'] || null,
+      ultimaGestion: fila['Status Corelativo por fechas'] || '',
+      accionRealizada: fila['ACCION'] || fila['Accion'] || '',
+      estado: 'pendiente'
+    });
+  }
+
 }
