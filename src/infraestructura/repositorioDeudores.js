@@ -49,4 +49,15 @@ export class RepositorioDeudores {
     if (error) throw new Error(error.message);
     return true;
   }
+
+    async obtenerPorGestor(gestorId) {
+    const { data, error } = await supabase
+      .from('deudores')
+      .select('*')
+      .eq('gestor_id', gestorId)
+      .order('fecha_vencimiento', { ascending: true })
+      .limit(50);
+    if (error) throw new Error(error.message);
+    return data;
+  }
 }
