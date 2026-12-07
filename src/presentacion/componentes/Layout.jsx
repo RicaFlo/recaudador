@@ -57,6 +57,16 @@ export function Layout() {
         >
             Gestores
             </Link>
+            <Link to="/dashboard"
+            style={{ 
+            color: location.pathname === '/dashboard' ? 'var(--color-fondo-suave)' : 'var(--color-texto-claro)', 
+            textDecoration: 'none',
+            fontWeight: location.pathname === '/dashboard' ? 'bold' : 'normal',
+            paddingBottom: '5px',
+            fontSize: '1.5rem'
+            }}
+        >
+            Dashboard</Link>
         </nav>
       </header>
 
