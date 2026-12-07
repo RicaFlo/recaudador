@@ -3,6 +3,7 @@ import { Layout } from './presentacion/componentes/Layout';
 import { PaginaEmpresas } from './presentacion/paginas/PaginaEmpresas';
 import { PaginaDeudores } from './presentacion/paginas/PaginaDeudores';
 import { PaginaGestores } from './presentacion/paginas/PaginaGestores';
+import { PaginaDashboard } from './presentacion/paginas/PaginaDashboard';
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
           <Route path="empresas" element={<PaginaEmpresas />} />
           <Route path="deudores" element={<PaginaDeudores />} />
           <Route path="gestores" element={<PaginaGestores />} />
+          <Route path="dashboard" element={<PaginaDashboard />} />
         </Route>
       </Routes>
     </BrowserRouter>
