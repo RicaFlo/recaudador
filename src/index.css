@@ -39,3 +39,8 @@ body {
   background-color: var(--color-fondo-app);
   color: var(--color-texto-oscuro);
 }
+
+@media (max-width: 768px) {
+  h1 { font-size: 1.5rem; }
+  table { font-size: 0.8rem; }
+}
