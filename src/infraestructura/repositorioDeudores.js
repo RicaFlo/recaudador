@@ -60,4 +60,12 @@ export class RepositorioDeudores {
     if (error) throw new Error(error.message);
     return data;
   }
+
+    async obtenerTodosParaMetricas() {
+    const { data, error } = await supabase
+      .from('deudores')
+      .select('*');
+    if (error) throw new Error(error.message);
+    return data;
+  }
 }

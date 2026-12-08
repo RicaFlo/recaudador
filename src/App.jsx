@@ -4,6 +4,7 @@ import { PaginaEmpresas } from './presentacion/paginas/PaginaEmpresas';
 import { PaginaDeudores } from './presentacion/paginas/PaginaDeudores';
 import { PaginaGestores } from './presentacion/paginas/PaginaGestores';
 import { PaginaDashboard } from './presentacion/paginas/PaginaDashboard';
+import { PaginaAdmin } from './presentacion/paginas/PaginaAdmin';
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
           <Route path="deudores" element={<PaginaDeudores />} />
           <Route path="gestores" element={<PaginaGestores />} />
           <Route path="dashboard" element={<PaginaDashboard />} />
+          <Route path="admin" element={<PaginaAdmin />} />
         </Route>
       </Routes>
     </BrowserRouter>
