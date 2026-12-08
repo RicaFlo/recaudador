@@ -67,6 +67,18 @@ export function Layout() {
             }}
         >
             Dashboard</Link>
+            <Link 
+            to="/admin" 
+            style={{ 
+            color: location.pathname === '/admin' ? 'var(--color-fondo-suave)' : 'var(--color-texto-claro)', 
+            textDecoration: 'none',
+            fontWeight: location.pathname === '/admin' ? 'bold' : 'normal',
+            paddingBottom: '5px',
+            fontSize: '1.5rem'
+            }}
+>
+  Admin
+</Link>
         </nav>
       </header>
 
