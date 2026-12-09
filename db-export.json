@@ -1,0 +1,47 @@
+{
+  "generado_en": "2026-12-08T10:00:00Z",
+  "motor": "postgres",
+  "tablas": [
+    {
+      "nombre": "empresas",
+      "filas": 0,
+      "columnas": [
+        { "nombre": "id", "tipo": "uuid", "pk": true, "nulo": false },
+        { "nombre": "razon_social", "tipo": "text", "nulo": false },
+        { "nombre": "rtn", "tipo": "text", "nulo": false },
+        { "nombre": "comision_acordada", "tipo": "numeric", "nulo": true }
+      ],
+      "indices": ["empresas_pkey"]
+    },
+    {
+      "nombre": "gestores",
+      "filas": 0,
+      "columnas": [
+        { "nombre": "id", "tipo": "uuid", "pk": true, "nulo": false },
+        { "nombre": "nombre", "tipo": "text", "nulo": false },
+        { "nombre": "correo", "tipo": "text", "nulo": true },
+        { "nombre": "meta_mensual", "tipo": "numeric", "nulo": true }
+      ],
+      "indices": ["gestores_pkey"]
+    },
+    {
+      "nombre": "deudores",
+      "filas": 0,
+      "columnas": [
+        { "nombre": "id", "tipo": "uuid", "pk": true, "nulo": false },
+        { "nombre": "empresa_id", "tipo": "uuid", "fk": "empresas.id", "nulo": false },
+        { "nombre": "gestor_id", "tipo": "uuid", "fk": "gestores.id", "nulo": true },
+        { "nombre": "identificacion", "tipo": "text", "nulo": false },
+        { "nombre": "nombre_completo", "tipo": "text", "nulo": false },
+        { "nombre": "saldo_pendiente", "tipo": "numeric", "nulo": true },
+        { "nombre": "fecha_vencimiento", "tipo": "date", "nulo": true },
+        { "nombre": "estado", "tipo": "text", "nulo": true }
+      ],
+      "indices": ["deudores_pkey"],
+      "relaciones": [
+        { "columna": "empresa_id", "referencia": "empresas.id" },
+        { "columna": "gestor_id", "referencia": "gestores.id" }
+      ]
+    }
+  ]
+}
