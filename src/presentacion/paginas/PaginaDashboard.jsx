@@ -2,9 +2,11 @@ import { useState, useEffect } from 'react';
 import { RepositorioGestores } from '../../infraestructura/repositorioGestores';
 import { RepositorioDeudores } from '../../infraestructura/repositorioDeudores';
 import { RegistrarAbono } from '../../aplicacion/RegistrarAbono';
+import { RepositorioAbonos } from '../../infraestructura/repositorioAbonos';
 
 const repoGestores = new RepositorioGestores();
 const repoDeudores = new RepositorioDeudores();
+const repoAbonos = new RepositorioAbonos();
 
 export function PaginaDashboard() {
   const [gestorSeleccionado, setGestorSeleccionado] = useState('');
@@ -32,6 +34,14 @@ export function PaginaDashboard() {
     e.preventDefault();
     setProcesando(true);
     try {
+      // Guardamos el abono en el nuevo repositorio
+      await repoAbonos.registrar({
+        deudor_id: deudorSeleccionado.id,
+        monto: parseFloat(montoAbono),
+        gestor_id: gestorSeleccionado
+      });
+
+      // Ejecutamos el caso de uso que resta el saldo
       const casoUso = new RegistrarAbono(repoDeudores);
       await casoUso.ejecutar(deudorSeleccionado.id, parseFloat(montoAbono));
       
