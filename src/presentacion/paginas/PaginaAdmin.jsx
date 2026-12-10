@@ -1,13 +1,16 @@
 import { useState, useEffect } from 'react';
 import { RepositorioDeudores } from '../../infraestructura/repositorioDeudores';
 import { RepositorioGestores } from '../../infraestructura/repositorioGestores';
+import { RepositorioHistorial } from '../../infraestructura/repositorioHistorial';
 
 const repoDeudores = new RepositorioDeudores();
 const repoGestores = new RepositorioGestores();
+const repoHistorial = new RepositorioHistorial();
 
 export function PaginaAdmin() {
   const [metricas, setMetricas] = useState({ totalDeudores: 0, saldoTotal: 0, enMora: 0 });
   const [rendimientoGestores, setRendimientoGestores] = useState([]);
+  const [historial, setHistorial] = useState([]);
 
   useEffect(() => {
     const calcularMetricas = async () => {
@@ -47,6 +50,7 @@ export function PaginaAdmin() {
     };
     
     calcularMetricas();
+    repoHistorial.obtenerTodoElHistorial().then(setHistorial);
   }, []);
 
   return (
@@ -96,6 +100,30 @@ export function PaginaAdmin() {
           )}
         </tbody>
       </table>
+
+      <div style={{ marginTop: '40px' }}>
+        <h3 style={{ marginBottom: '15px' }}>Últimas Gestiones Realizadas</h3>
+        <table style={{ width: '100%', borderCollapse: 'collapse', backgroundColor: 'white' }}>
+        <thead style={{ backgroundColor: 'var(--color-primario)', color: 'white' }}>
+      <tr>
+        <th style={{ padding: '12px', textAlign: 'left' }}>Fecha</th>
+        <th style={{ padding: '12px', textAlign: 'left' }}>Gestor</th>
+        <th style={{ padding: '12px', textAlign: 'left' }}>Deudor</th>
+        <th style={{ padding: '12px', textAlign: 'left' }}>Detalle</th>
+      </tr>
+        </thead>
+      <tbody>
+      {historial.map(h => (
+        <tr key={h.id} style={{ borderBottom: '1px solid #eee' }}>
+          <td style={{ padding: '12px' }}>{new Date(h.fecha).toLocaleDateString()}</td>
+          <td style={{ padding: '12px' }}>{h.gestores?.nombre || 'N/A'}</td>
+          <td style={{ padding: '12px' }}>{h.deudores?.nombre_completo || 'N/A'}</td>
+          <td style={{ padding: '12px', color: 'var(--color-secundario)' }}>{h.detalle}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
     </div>
   );
 }

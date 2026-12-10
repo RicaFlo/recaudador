@@ -1,9 +1,9 @@
-/**
- * Caso de Uso: Registrar un abono a un deudor.
- */
+import { RepositorioHistorial } from '../infraestructura/repositorioHistorial';
+
 export class RegistrarAbono {
-  constructor(repositorioDeudores) {
+  constructor(repositorioDeudores, repositorioHistorial) {
     this.repositorioDeudores = repositorioDeudores;
+    this.repositorioHistorial = repositorioHistorial;
   }
 
   async ejecutar(deudorId, montoAbono) {
@@ -22,6 +22,13 @@ export class RegistrarAbono {
 
     const nuevoSaldo = deudor.saldo_pendiente - montoAbono;
     await this.repositorioDeudores.actualizarSaldo(deudorId, nuevoSaldo);
+
+    await this.repositorioHistorial.registrar({
+      deudor_id: deudorId,
+      gestor_id: gestorId,
+      tipo_gestion: 'abono',
+      detalle: `Se registró un abono de L. ${montoAbono.toLocaleString()}. Nuevo saldo: L. ${nuevoSaldo.toLocaleString()}`
+    });
 
     return {
       mensaje: 'Abono registrado exitosamente',

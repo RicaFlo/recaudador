@@ -3,10 +3,12 @@ import { RepositorioGestores } from '../../infraestructura/repositorioGestores';
 import { RepositorioDeudores } from '../../infraestructura/repositorioDeudores';
 import { RegistrarAbono } from '../../aplicacion/RegistrarAbono';
 import { RepositorioAbonos } from '../../infraestructura/repositorioAbonos';
+import { RepositorioHistorial } from '../../infraestructura/repositorioHistorial';
 
 const repoGestores = new RepositorioGestores();
 const repoDeudores = new RepositorioDeudores();
 const repoAbonos = new RepositorioAbonos();
+const repoHistorial = new RepositorioHistorial();
 
 export function PaginaDashboard() {
   const [gestorSeleccionado, setGestorSeleccionado] = useState('');
@@ -42,8 +44,8 @@ export function PaginaDashboard() {
       });
 
       // Ejecutamos el caso de uso que resta el saldo
-      const casoUso = new RegistrarAbono(repoDeudores);
-      await casoUso.ejecutar(deudorSeleccionado.id, parseFloat(montoAbono));
+      const casoUso = new RegistrarAbono(repoDeudores, repoHistorial);
+      await casoUso.ejecutar(deudorSeleccionado.id, parseFloat(montoAbono), gestorSeleccionado);
       
       alert('Abono registrado con éxito');
       setDeudorSeleccionado(null);
