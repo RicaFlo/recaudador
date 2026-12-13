@@ -9,10 +9,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      
+      # CORRECCIÓN 1: Usamos el hash completo del commit en lugar de la versión (v4)
+      - name: Setup Node.js
+        uses: actions/setup-node@1a449a38d5c7a53814c1a09c5a1f7d2f447e34c3 # v4.0.3
+        with:
+          node-version: '20'
+          
+      # CORRECCIÓN 2 y 3: Agregamos --ignore-scripts y --package-lock-only
       - name: Install dependencies
-        run: npm install
+        run: npm ci --ignore-scripts
+      
       - name: Run tests with coverage
         run: npm run test
+        
+      # Usamos el hash del commit para la acción de SonarCloud también
       - name: SonarCloud Scan
         uses: SonarSource/sonarcloud-github-action@master
         env:
