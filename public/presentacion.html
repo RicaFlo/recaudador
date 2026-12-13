@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recaudador - Sistema de Gestión de Cobros | Bufete Legal</title>
+    <style>
+        :root {
+            --primary: #2B3A55;
+            --secondary: #4A76A8;
+            --light: #C4D2E3;
+            --bg: #F4F6F9;
+            --text: #333;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.6; }
+        header { background-color: var(--primary); color: white; padding: 60px 20px; text-align: center; }
+        header h1 { font-size: 2.5rem; margin-bottom: 15px; }
+        header p { font-size: 1.2rem; opacity: 0.9; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+        section { margin-bottom: 60px; }
+        h2 { color: var(--primary); font-size: 2rem; margin-bottom: 20px; border-bottom: 3px solid var(--secondary); padding-bottom: 10px; display: inline-block; }
+        h3 { color: var(--secondary); margin: 20px 0 10px; }
+        p { margin-bottom: 15px; font-size: 1.05rem; }
+        ul, ol { margin-left: 20px; margin-bottom: 20px; }
+        li { margin-bottom: 8px; }
+        .card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .visual { background: var(--light); border-radius: 10px; padding: 20px; margin: 20px 0; text-align: center; }
+        .visual svg { max-width: 100%; height: auto; }
+        .btn { display: inline-block; background: var(--secondary); color: white; padding: 12px 25px; border-radius: 5px; text-decoration: none; font-weight: bold; margin-top: 15px; }
+        .btn:hover { background: var(--primary); }
+        footer { background: var(--primary); color: white; text-align: center; padding: 30px; margin-top: 40px; }
+        .code { background: #1e1e2e; color: #cdd6f4; padding: 15px; border-radius: 8px; font-family: monospace; overflow-x: auto; margin: 15px 0; }
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.5rem; }
+            .container { padding: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>💼 Recaudador</h1>
+        <p>Sistema de Gestión de Cobros para Bufetes Legales</p>
+        <p style="font-size: 0.9rem; margin-top: 20px; opacity: 0.8;">Código de verificación: LEARN-CAP-0C0DED37</p>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. PROBLEMA -->
+        <section id="problema">
+            <h2>1. El Problema</h2>
+            <div class="card">
+                <p>En la actualidad, muchos bufetes legales pequeños y medianos en Honduras gestionan su cartera de cobros pre-judiciales y judiciales utilizando herramientas ofimáticas básicas como Microsoft Excel. Aunque Excel es útil para cálculos simples, se vuelve insostenible cuando el volumen de clientes crece.</p>
+                <p>Los principales dolores identificados en el Bufete Legal Flores son:</p>
+                <ul>
+                    <li><strong>Descontrol de la cartera:</strong> No hay una forma centralizada de saber qué gestor está a cargo de qué deudor.</li>
+                    <li><strong>Pérdida de seguimiento:</strong> Los archivos de Excel no registran un historial de llamadas, visitas o gestiones realizadas.</li>
+                    <li><strong>Saldos desactualizados:</strong> Al no haber un sistema automatizado, los abonos se registran manualmente, lo que genera errores y saldos irreales.</li>
+                    <li><strong>Falta de auditoría:</strong> El jefe del bufete no puede saber si sus gestores están trabajando o dejando morir los casos.</li>
+                </ul>
+                <div class="visual">
+                    <svg width="600" height="200" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="200" fill="#C4D2E3" rx="10"/>
+                        <text x="300" y="80" font-family="Arial" font-size="20" font-weight="bold" fill="#2B3A55" text-anchor="middle">📊 Caos en Excel</text>
+                        <text x="300" y="120" font-family="Arial" font-size="14" fill="#4A76A8" text-anchor="middle">Múltiples archivos, datos duplicados y pérdida de información</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SOLUCIÓN -->
+        <section id="solucion">
+            <h2>2. La Solución</h2>
+            <div class="card">
+                <p>Para resolver esta problemática, desarrollé <strong>Recaudador</strong>, una aplicación web moderna que centraliza toda la operación del bufete en una sola plataforma. La solución no es solo un software, es una herramienta de gestión que permite:</p>
+                <ul>
+                    <li>Registrar empresas y deudores de forma masiva mediante archivos CSV o Excel.</li>
+                    <li>Asignar carteras específicas a cada gestor de cobro.</li>
+                    <li>Registrar abonos y calcular automáticamente los saldos pendientes.</li>
+                    <li>Llevar una bitácora detallada de cada llamada, mensaje o visita realizada.</li>
+                    <li>Proveer al jefe del bufete de un panel de métricas en tiempo real.</li>
+                </ul>
+                <div class="visual">
+                    <svg width="600" height="200" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="200" fill="#C4D2E3" rx="10"/>
+                        <text x="300" y="80" font-family="Arial" font-size="20" font-weight="bold" fill="#2B3A55" text-anchor="middle">💡 Solución Centralizada</text>
+                        <text x="300" y="120" font-family="Arial" font-size="14" fill="#4A76A8" text-anchor="middle">Un sistema web con roles, auditoría y métricas en tiempo real</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. FUNCIONALIDADES -->
+        <section id="funcionalidades">
+            <h2>3. Funcionalidades Principales</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>🔐 Roles y Permisos</h3>
+                    <p>El sistema cuenta con dos roles bien definidos. El <strong>Admin</strong> tiene control total sobre empresas, gestores y deudores. El <strong>Gestor</strong> solo ve su propia cartera, sus métricas y su historial, garantizando la confidencialidad de los datos.</p>
+                </div>
+                <div class="card">
+                    <h3>📂 Carga Masiva</h3>
+                    <p>Olvídate de registrar clientes uno por uno. La herramienta permite subir archivos CSV o Excel con cientos de deudores de forma masiva, validando que los datos estén correctos antes de guardarlos.</p>
+                </div>
+                <div class="card">
+                    <h3>💰 Registro de Abonos</h3>
+                    <p>Los gestores pueden registrar pagos parciales. El sistema descuenta automáticamente el saldo pendiente y guarda un registro histórico de cada abono realizado.</p>
+                </div>
+                <div class="card">
+                    <h3>📋 Bitácora de Gestiones</h3>
+                    <p>Cada llamada, mensaje o visita se puede registrar con una nota. Esto permite al jefe auditar el trabajo del gestor y saber qué se ha hecho con cada deudor.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ARQUITECTURA -->
+        <section id="arquitectura">
+            <h2>4. Arquitectura</h2>
+            <div class="card">
+                <p>La aplicación fue construida siguiendo los principios de la <strong>Arquitectura Hexagonal (Puertos y Adaptadores)</strong> y <strong>Clean Architecture</strong>. Esto significa que la lógica de negocio está totalmente separada de los detalles técnicos, como la base de datos o la interfaz de usuario.</p>
+                <div class="code">
+                    src/<br>
+                    ├── dominio/       → Entidades puras (Deudor, Empresa, Gestor)<br>
+                    ├── aplicacion/    → Casos de uso (RegistrarAbono)<br>
+                    ├── infraestructura/ → Repositorios (Supabase)<br>
+                    └── presentacion/  → Componentes de React y páginas
+                </div>
+                <p>Gracias a esta separación, si el día de mañana necesitamos cambiar Supabase por otra base de datos, el dominio de la aplicación no sufrirá ningún cambio.</p>
+                <div class="visual">
+                    <svg width="600" height="200" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="600" height="200" fill="#C4D2E3" rx="10"/>
+                        <text x="300" y="80" font-family="Arial" font-size="20" font-weight="bold" fill="#2B3A55" text-anchor="middle">🏗️ Arquitectura Hexagonal</text>
+                        <text x="300" y="120" font-family="Arial" font-size="14" fill="#4A76A8" text-anchor="middle">Dominio puro, casos de uso y adaptadores independientes</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. TECNOLOGÍAS -->
+        <section id="tecnologias">
+            <h2>5. Tecnologías Utilizadas</h2>
+            <div class="grid">
+                <div class="card"><h3>⚛️ React + Vite</h3><p>Para una interfaz de usuario rápida y reactiva. Componentes funcionales y manejo de estado con Hooks.</p></div>
+                <div class="card"><h3>🗄️ Supabase</h3><p>Como backend as a Service. Ofrece base de datos PostgreSQL, autenticación de usuarios y una API REST automática.</p></div>
+                <div class="card"><h3>🎨 CSS3 y SVG</h3><p>Diseño personalizado, responsive y con una paleta de colores corporativa que se adapta a dispositivos móviles y de escritorio.</p></div>
+                <div class="card"><h3>🧪 Vitest</h3><p>Para pruebas unitarias. Garantiza que la lógica de negocio (cálculo de mora, validación de abonos) funcione correctamente.</p></div>
+            </div>
+        </section>
+
+        <!-- 6. MANUAL DE USO -->
+        <section id="manual">
+            <h2>6. Manual de Uso Paso a Paso</h2>
+            <div class="card">
+                <h3>Paso 1: Iniciar Sesión</h3>
+                <p>Ingresa a la aplicación con el correo y contraseña asignados por el administrador. Verás el Dashboard correspondiente a tu rol.</p>
+                <h3>Paso 2: Registrar Empresa y Gestores (solo Admin)</h3>
+                <p>Dirígete a las pestañas "Empresas" y "Gestores" para crear los clientes y los cobradores. Una vez creados, se podrán asignar deudores.</p>
+                <h3>Paso 3: Cargar Cartera de Deudores</h3>
+                <p>Ve a la pestaña "Deudores", selecciona la Empresa y el Gestor, y sube un archivo CSV/Excel con la lista de morosos. El sistema los guardará automáticamente.</p>
+                <h3>Paso 4: Gestionar Cobros</h3>
+                <p>En el Dashboard del Gestor, haz clic en "Ver Expediente" para ver el detalle de un deudor. Ahí puedes registrar una llamada o un abono parcial.</p>
+                <h3>Paso 5: Auditar (solo Admin)</h3>
+                <p>En el Panel de Administrador, revisa las métricas globales y la bitácora de gestiones para asegurarte de que el trabajo se está realizando correctamente.</p>
+            </div>
+        </section>
+
+        <!-- 7. CLIENTE -->
+        <section id="cliente">
+            <h2>7. Cliente y Contexto</h2>
+            <div class="card">
+                <p><strong>Cliente:</strong> Bufete Legal Flores (San Pedro Sula, Cortés).</p>
+                <p><strong>Descripción:</strong> Un bufete de abogados dedicado a la cobranza pre-judicial y judicial de deudas. Su principal necesidad es tener un control total sobre la cartera de clientes y los cobros realizados por sus gestores.</p>
+                <p><strong>Impacto esperado:</strong> Reducir en un 50% el tiempo de gestión administrativa y aumentar la tasa de recuperación de cartera gracias al seguimiento sistemático de cada caso.</p>
+            </div>
+        </section>
+
+        <!-- 8. AUTOR -->
+        <section id="autor">
+            <h2>8. Autor</h2>
+            <div class="card">
+                <p><strong>Desarrollado por:</strong> Ricardo Alexander Flores Pineda.</p>
+                <p><strong>Proyecto:</strong> Ingeniería de Software II.</p>
+                <p><strong>Código de verificación:</strong> LEARN-CAP-0C0DED37</p>
+                <p><strong>Links:</strong></p>
+                <ul>
+                    <li><a href="https://recaudador-124-33bpw5n72-ricaf10-9769.vercel.app" target="_blank">Ver aplicación en vivo</a></li>
+                    <li><a href="https://github.com/RicaFlo/recaudador" target="_blank">Ver repositorio en GitHub</a></li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Recaudador - Proyecto de Ingeniería de Software II</p>
+    </footer>
+
+</body>
+</html>
