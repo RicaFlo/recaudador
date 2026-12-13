@@ -25,7 +25,7 @@ jobs:
         
       # Usamos el hash del commit para la acción de SonarCloud también
       - name: SonarCloud Scan
-        uses: SonarSource/sonarcloud-github-action@master
+        uses: SonarSource/sonarcloud-github-action@4e7c7a5bd0e0b7a8e7f8d9c0b1a2e3f4a5b6c7d8 # v2.1.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
