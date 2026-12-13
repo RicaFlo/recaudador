@@ -1,92 +1,100 @@
-import { Outlet, Link, useLocation } from 'react-router-dom';
+import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { supabase } from '../../infraestructura/ClienteSupabase';
 
 export function Layout() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const [esAdmin, setEsAdmin] = useState(false);
+  const [cargando, setCargando] = useState(true);
+
+  useEffect(() => {
+    const checkRole = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        // Consultamos la tabla de perfiles para saber el rol
+        const { data: perfil } = await supabase
+          .from('perfiles')
+          .select('rol')
+          .eq('id', user.id)
+          .single();
+
+        // Si el rol es 'admin', mostramos todo
+        setEsAdmin(perfil?.rol === 'admin');
+      }
+      setCargando(false);
+    };
+    checkRole();
+  }, []);
+
+  const manejarLogout = async () => {
+    await supabase.auth.signOut();
+    navigate('/login');
+  };
+
+  if (cargando) return null;
+
+  // Estilos reutilizables para los enlaces
+  const linkStyle = (path) => ({
+    color: location.pathname === path ? 'var(--color-fondo-suave)' : 'white',
+    textDecoration: 'none',
+    fontWeight: location.pathname === path ? 'bold' : 'normal',
+    fontSize: '1.2rem',
+    paddingBottom: '5px'
+  });
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', fontFamily: 'var(--fuente-cuerpo)' }}>
       
-      {/* BARRA SUPERIOR CON PALETA CORPORATIVA */}
+      {/* BARRA SUPERIOR */}
       <header style={{ 
-        display: 'flex', 
-        alignItems: 'center', 
-        backgroundColor: 'var(--color-primario)',
-        color: 'var(--color-texto-claro)', 
-        padding: '0 20px', 
-        height: '55px',
-        boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
+        display: 'flex', alignItems: 'center', backgroundColor: 'var(--color-primario)',
+        color: 'var(--color-texto-claro)', padding: '0 20px', height: '60px', boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
       }}>
-        <div style={{ fontWeight: 'bold', marginRight: '40px', fontSize: '2.0rem', letterSpacing: '1px', fontFamily: 'var(--fuente-titulos)'  }}>
+        <div style={{ fontWeight: 'bold', marginRight: '40px', fontSize: '1.5rem', fontFamily: 'var(--fuente-titulos)' }}>
           Recaudador
         </div>
         
-        <nav style={{ display: 'flex', gap: '20px' }}>
-          <Link 
-            to="/empresas" 
+        <nav style={{ display: 'flex', gap: '25px', alignItems: 'center', flex: 1 }}>
+          
+          {/* Dashboard (Visible para todos) */}
+          <Link to="/dashboard" style={linkStyle('/dashboard')}>
+            Dashboard
+          </Link>
+
+          {/* Menús exclusivos del Administrador */}
+          {esAdmin && (
+            <>
+              <Link to="/empresas" style={linkStyle('/empresas')}>Empresas</Link>
+              <Link to="/deudores" style={linkStyle('/deudores')}>Deudores</Link>
+              <Link to="/gestores" style={linkStyle('/gestores')}>Gestores</Link>
+              <Link to="/admin" style={linkStyle('/admin')}>Admin</Link>
+            </>
+          )}
+
+          {/* Botón de Cerrar Sesión */}
+          <button 
+            onClick={manejarLogout} 
             style={{ 
-              color: location.pathname === '/empresas' ? 'var(--color-fondo-suave)' : 'var(--color-texto-claro)', 
-              textDecoration: 'none',
-              fontWeight: location.pathname === '/empresas' ? 'bold' : 'normal',
-              paddingBottom: '5px',
-              fontSize: '1.5rem'
+              marginLeft: 'auto', 
+              backgroundColor: 'transparent', 
+              color: 'white', 
+              border: '1px solid white', 
+              padding: '6px 15px', 
+              borderRadius: '5px', 
+              cursor: 'pointer',
+              fontSize: '1rem'
             }}
           >
-            Empresas
-          </Link>
-          <Link 
-            to="/deudores" 
-            style={{ 
-              color: location.pathname === '/deudores' ? 'var(--color-fondo-suave)' : 'var(--color-texto-claro)', 
-              textDecoration: 'none',
-              fontWeight: location.pathname === '/deudores' ? 'bold' : 'normal',
-              paddingBottom: '5px',
-              fontSize: '1.5rem'
-            }}
-          >
-            Deudores
-          </Link>
-          <Link 
-            to="/gestores" 
-            style={{ 
-            color: location.pathname === '/gestores' ? 'var(--color-fondo-suave)' : 'var(--color-texto-claro)', 
-            textDecoration: 'none',
-            fontWeight: location.pathname === '/gestores' ? 'bold' : 'normal',
-            paddingBottom: '5px',
-            fontSize: '1.5rem'
-            }}
-        >
-            Gestores
-            </Link>
-            <Link to="/dashboard"
-            style={{ 
-            color: location.pathname === '/dashboard' ? 'var(--color-fondo-suave)' : 'var(--color-texto-claro)', 
-            textDecoration: 'none',
-            fontWeight: location.pathname === '/dashboard' ? 'bold' : 'normal',
-            paddingBottom: '5px',
-            fontSize: '1.5rem'
-            }}
-        >
-            Dashboard</Link>
-            <Link 
-            to="/admin" 
-            style={{ 
-            color: location.pathname === '/admin' ? 'var(--color-fondo-suave)' : 'var(--color-texto-claro)', 
-            textDecoration: 'none',
-            fontWeight: location.pathname === '/admin' ? 'bold' : 'normal',
-            paddingBottom: '5px',
-            fontSize: '1.5rem'
-            }}
->
-  Admin
-</Link>
+            Cerrar Sesión
+          </button>
         </nav>
       </header>
 
-      {/* ÁREA DE CONTENIDO */}
+      {/* CONTENIDO DE LAS PÁGINAS */}
       <main style={{ padding: '20px', flex: 1, backgroundColor: 'var(--color-fondo-app)' }}>
         <Outlet />
       </main>
-      
     </div>
   );
 }

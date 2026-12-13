@@ -29,7 +29,7 @@ export function PaginaLogin() {
   return (
     <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', backgroundColor: 'var(--color-fondo-app)' }}>
       <div style={{ backgroundColor: 'white', padding: '40px', borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)', width: '100%', maxWidth: '400px' }}>
-        <h2 style={{ textAlign: 'center', marginBottom: '30px', color: 'var(--color-primario)' }}>Recaudador - Bufete Legal</h2>
+        <h2 style={{ textAlign: 'center', marginBottom: '30px', color: 'var(--color-primario)' }}>Recaudador</h2>
         
         {error && <p style={{ color: 'var(--color-peligro)', marginBottom: '15px', textAlign: 'center', backgroundColor: '#fce4e4', padding: '10px', borderRadius: '5px' }}>{error}</p>}
 

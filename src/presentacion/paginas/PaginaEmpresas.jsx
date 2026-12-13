@@ -118,7 +118,7 @@ export function PaginaEmpresas() {
         </form>
       </div>
 
-      <h3 style={{ marginBottom: '15px' }}>Empresas Registradas (Base de Datos)</h3>
+      <h3 style={{ marginBottom: '15px' }}>Empresas Registradas</h3>
       <table style={{ width: '100%', borderCollapse: 'collapse', backgroundColor: 'white', boxShadow: '0 2px 5px rgba(0,0,0,0.05)' }}>
         <thead style={{ backgroundColor: 'var(--color-primario)', color: 'white' }}>
           <tr>

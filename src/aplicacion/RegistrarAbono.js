@@ -6,7 +6,7 @@ export class RegistrarAbono {
     this.repositorioHistorial = repositorioHistorial;
   }
 
-  async ejecutar(deudorId, montoAbono) {
+  async ejecutar(deudorId, montoAbono, gestorId) {
     if (montoAbono <= 0) {
       throw new Error('El monto del abono debe ser mayor a cero.');
     }

@@ -1,5 +1,5 @@
 {
-  "generado_at": "2026-12-08T15:30:00Z",
+  "generado_at": "2026-12-12T10:00:00Z",
   "motor": "postgres",
   "tablas": [
     {
@@ -7,7 +7,8 @@
       "filas": 1,
       "columnas": [
         { "nombre": "id", "tipo": "uuid", "pk": true, "nulo": false },
-        { "nombre": "razon_social", "tipo": "text", "nulo": false }
+        { "nombre": "razon_social", "tipo": "text", "nulo": false },
+        { "nombre": "rtn", "tipo": "text", "nulo": false }
       ],
       "indices": ["empresas_pkey"],
       "politicas_rls": ["empresas_acceso_total"]
@@ -17,17 +18,21 @@
       "filas": 1,
       "columnas": [
         { "nombre": "id", "tipo": "uuid", "pk": true, "nulo": false },
-        { "nombre": "nombre", "tipo": "text", "nulo": false }
+        { "nombre": "nombre", "tipo": "text", "nulo": false },
+        { "nombre": "auth_id", "tipo": "uuid", "nulo": true }
       ],
       "indices": ["gestores_pkey"],
       "politicas_rls": ["gestores_acceso_total"]
     },
     {
       "nombre": "deudores",
-      "filas": 10,
+      "filas": 720,
       "columnas": [
         { "nombre": "id", "tipo": "uuid", "pk": true, "nulo": false },
-        { "nombre": "nombre_completo", "tipo": "text", "nulo": false }
+        { "nombre": "empresa_id", "tipo": "uuid", "fk": "empresas.id", "nulo": false },
+        { "nombre": "gestor_id", "tipo": "uuid", "fk": "gestores.id", "nulo": true },
+        { "nombre": "nombre_completo", "tipo": "text", "nulo": false },
+        { "nombre": "saldo_pendiente", "tipo": "numeric", "nulo": true }
       ],
       "indices": ["deudores_pkey"],
       "relaciones": [
@@ -41,24 +46,31 @@
       "filas": 2,
       "columnas": [
         { "nombre": "id", "tipo": "uuid", "pk": true, "nulo": false },
-        { "nombre": "monto", "tipo": "numeric", "nulo": false }
+        { "nombre": "deudor_id", "tipo": "uuid", "fk": "deudores.id", "nulo": false },
+        { "nombre": "monto", "tipo": "numeric", "nulo": false },
+        { "nombre": "gestor_id", "tipo": "uuid", "fk": "gestores.id", "nulo": true }
       ],
       "indices": ["abonos_pkey"],
       "relaciones": [
-        { "columna": "deudor_id", "referencia": "deudores.id" }
+        { "columna": "deudor_id", "referencia": "deudores.id" },
+        { "columna": "gestor_id", "referencia": "gestores.id" }
       ],
       "politicas_rls": ["abonos_acceso_total"]
     },
     {
       "nombre": "historial_gestiones",
-      "filas": 0,
+      "filas": 5,
       "columnas": [
         { "nombre": "id", "tipo": "uuid", "pk": true, "nulo": false },
-        { "nombre": "tipo_gestion", "tipo": "text", "nulo": false }
+        { "nombre": "deudor_id", "tipo": "uuid", "fk": "deudores.id", "nulo": false },
+        { "nombre": "gestor_id", "tipo": "uuid", "fk": "gestores.id", "nulo": true },
+        { "nombre": "tipo_gestion", "tipo": "text", "nulo": false },
+        { "nombre": "detalle", "tipo": "text", "nulo": true }
       ],
       "indices": ["historial_gestiones_pkey"],
       "relaciones": [
-        { "columna": "deudor_id", "referencia": "deudores.id" }
+        { "columna": "deudor_id", "referencia": "deudores.id" },
+        { "columna": "gestor_id", "referencia": "gestores.id" }
       ],
       "politicas_rls": []
     }
